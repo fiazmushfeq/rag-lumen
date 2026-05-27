@@ -1,0 +1,52 @@
+replicaCount: 2
+
+image:
+  repository: ""   # set via --set image.repository=<ecr-url>/rag-kb at deploy time
+  tag: "latest"
+  pullPolicy: IfNotPresent
+
+service:
+  type: ClusterIP
+  port: 80
+  targetPort: 8080
+
+ingress:
+  enabled: true
+  className: alb
+  annotations:
+    kubernetes.io/ingress.class: alb
+    alb.ingress.kubernetes.io/scheme: internet-facing
+    alb.ingress.kubernetes.io/target-type: ip
+  host: ""   # set to your domain or leave empty for ALB auto-DNS
+
+resources:
+  requests:
+    cpu: 250m
+    memory: 256Mi
+  limits:
+    cpu: 1000m
+    memory: 512Mi
+
+hpa:
+  minReplicas: 2
+  maxReplicas: 5
+  targetCPUUtilizationPercentage: 70
+
+# IRSA role ARN injected by Terraform output
+irsa:
+  roleArn: ""
+
+# External Secrets — references the ClusterSecretStore created by ESO
+externalSecrets:
+  secretStoreName: aws-secrets-manager
+  remoteSecretKey: rag-kb/api-keys   # AWS Secrets Manager path
+  refreshInterval: "1h"
+
+# Postgres connection — database URL stored in a Kubernetes Secret
+# Created separately; see helm/postgres/
+postgres:
+  secretName: rag-kb-db-url
+
+monitoring:
+  enabled: true
+  scrapeInterval: 15s

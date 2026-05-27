@@ -1,0 +1,10 @@
+# Copy to backend.hcl (gitignored) and fill in real values for local terraform init.
+# Usage: terraform init -backend-config=backend.hcl
+#
+# In CI this file is not used — values are passed via -backend-config flags in cd.yml.
+
+bucket         = "your-terraform-state-bucket"
+key            = "rag-kb/terraform.tfstate"
+region         = "us-east-1"
+dynamodb_table = "your-terraform-locks-table"
+encrypt        = true

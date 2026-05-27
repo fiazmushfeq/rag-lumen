@@ -1,0 +1,11 @@
+anthropic==0.40.0
+voyageai==0.3.3
+fastapi==0.115.5
+uvicorn[standard]==0.32.1
+asyncpg==0.29.0
+pgvector==0.3.5
+pydantic==2.9.2
+pydantic-settings==2.6.1
+prometheus-client==0.21.0
+python-multipart==0.0.12
+PyMuPDF==1.24.14

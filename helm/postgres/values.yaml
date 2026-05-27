@@ -1,0 +1,25 @@
+image:
+  repository: pgvector/pgvector
+  tag: "pg16"
+  pullPolicy: IfNotPresent
+
+postgres:
+  database: rag_kb
+  user: rag_user
+  # Required — always pass at deploy time: --set postgres.password=<value>
+  # No default: a missing value will cause the StatefulSet to fail at startup,
+  # which is intentional (fail loudly rather than run with a weak default).
+  password: ""
+
+storage:
+  # gp3 StorageClass backed by the EBS CSI driver (pre-installed in Stratus EKS)
+  storageClass: gp3
+  size: 20Gi
+
+resources:
+  requests:
+    cpu: 250m
+    memory: 512Mi
+  limits:
+    cpu: 1000m
+    memory: 2Gi

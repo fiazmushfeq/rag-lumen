@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+dist/
+*.egg-info/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+
+# Env
+.env
+.env.*
+!.env.example
+
+# Terraform
+.terraform/
+# .terraform.lock.hcl is intentionally committed — pins provider versions for reproducible CI
+*.tfstate
+*.tfstate.backup
+*.tfvars
+!terraform.tfvars.example
+terraform/backend.hcl   # filled-in local backend config; example committed as backend.hcl.example
+override.tf
+override.tf.json
+
+# Docker
+*.tar
+
+# IDE
+.idea/
+.vscode/
+*.swp
